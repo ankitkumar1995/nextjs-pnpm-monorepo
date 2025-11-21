@@ -1,0 +1,26 @@
+{
+  "name": "nextjs-pnpm-monorepo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true, 
+  "workspaces": [
+    "apps/*",      
+    "packages/*"  
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter nextjs-src-app dev\" \"pnpm --filter nextjs-app dev\"",
+    "build:core": "pnpm --filter core build",
+    "build": "pnpm build:core && pnpm --filter './apps/*' build",
+    "biome:check": "biome check --config-path packages/config/biome/biome.json .",
+    "biome:format": "biome format --write --config-path packages/config/biome/biome.json ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}

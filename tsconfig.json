@@ -1,0 +1,12 @@
+{
+  "extends": "./packages/config/tsconfig/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      // Defines paths for your shared packages
+      "@monorepo/core/*": ["packages/core/src/*"],
+      "@monorepo/ui": ["packages/ui/index.ts"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

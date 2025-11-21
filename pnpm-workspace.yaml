@@ -1,0 +1,4 @@
+# pnpm-workspace.yaml
+packages:
+  - 'apps/*' # Finds all packages in the apps directory
+  - 'packages/*' # Finds all packages in the packages directory
